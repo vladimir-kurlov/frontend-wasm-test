@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASM Example</title>
+</head>
+<body>
+<h1>WASM Example</h1>
+
+<script type="module">
+  import init, { greet, add } from './pkg/wasm.js';
+
+  async function run() {
+    // Инициализация WebAssembly
+    await init();
+    greet();
+
+    const h1 = document.querySelector('h1');
+    h1.textContent = add(1, 3).toString();
+  }
+
+  run();
+</script>
+</body>
+</html>
